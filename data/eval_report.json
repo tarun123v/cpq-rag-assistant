@@ -1,0 +1,122 @@
+{
+  "total_cases": 7,
+  "top_k": 5,
+  "retrieval_hit_rate": 75.0,
+  "answer_faithfulness": 100.0,
+  "refusal_accuracy": 100.0,
+  "details": [
+    {
+      "id": "eval_01",
+      "question": "What is the purpose of ORA_MOO_REVN_RECONCILE_FROM_SO?",
+      "should_be_answerable": true,
+      "actual_is_answerable": true,
+      "retrieved_pages": [
+        58,
+        19,
+        16,
+        65,
+        20
+      ],
+      "answer": "The purpose of ORA_MOO_REVN_RECONCILE_FROM_SO is to enable the reconciliation of revenue lines from quote lines when a quote is marked as active in Oracle Sales. This allows for the synchronization of quote lines with revenue lines on the parent opportunity.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the purpose of the ORA_MOO_REVN_RECONCILE_FROM_SO profile option as described in the retrieved context, specifically regarding its role in enabling revenue line reconciliation when a quote is marked as active."
+    },
+    {
+      "id": "eval_02",
+      "question": "How is ORCL_OSC_TransactionID_t used when integrating Oracle Sales with Oracle CPQ?",
+      "should_be_answerable": true,
+      "actual_is_answerable": true,
+      "retrieved_pages": [
+        38,
+        17,
+        41,
+        31,
+        32
+      ],
+      "answer": "The ORCL_OSC_TransactionID_t is used as the CPQ Attribute Variable Name for the Sales Attribute Display Name \"OSC Transaction ID\" and corresponds to the Sales Attribute Variable Name \"OrderHeaderId\". It is utilized to identify the transaction in the integration between Oracle Sales and Oracle CPQ.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the information from the retrieved context regarding the use of ORCL_OSC_TransactionID_t as the CPQ Attribute Variable Name for OSC Transaction ID and its correspondence to OrderHeaderId."
+    },
+    {
+      "id": "eval_03",
+      "question": "What happens during quote synchronization between Oracle Sales and Oracle CPQ?",
+      "should_be_answerable": true,
+      "actual_is_answerable": true,
+      "retrieved_pages": [
+        16,
+        11,
+        71,
+        70,
+        44
+      ],
+      "answer": "During quote synchronization between Oracle Sales and Oracle CPQ, the application imports Opportunity and Account details onto the transaction in Oracle CPQ when a new quote is created. It exports Quote details from Oracle CPQ to the Sales Quotes and Orders object when a user completes edits, and it exports Quote Line details to the Sales Quote Line Items object. Additionally, marking a quote as active enables the automatic synchronization of the quote lines with the opportunity revenue lines, ensuring accurate forecasts and updates.",
+      "retrieval_hit": false,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the processes of quote synchronization as described in the retrieved context, including the import of Opportunity and Account details, the export of Quote and Quote Line details, and the impact of marking a quote as active."
+    },
+    {
+      "id": "eval_04",
+      "question": "How do I configure SAP S/4HANA tax webhooks in Oracle CPQ?",
+      "should_be_answerable": false,
+      "actual_is_answerable": false,
+      "retrieved_pages": [
+        31,
+        17,
+        3,
+        8,
+        4
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_05",
+      "question": "What are the API rate limits for Salesforce Einstein sync in Oracle CPQ?",
+      "should_be_answerable": false,
+      "actual_is_answerable": false,
+      "retrieved_pages": [
+        16,
+        15,
+        11,
+        45,
+        3
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_06",
+      "question": "How do I create a quote with validation rules for its lineitems in Oracle CPQ?",
+      "should_be_answerable": false,
+      "actual_is_answerable": false,
+      "retrieved_pages": [
+        71,
+        73,
+        57,
+        72,
+        70
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_07",
+      "question": "Can you explain integration flow from Oracle Sales to Oracle CPQ?",
+      "should_be_answerable": true,
+      "actual_is_answerable": true,
+      "retrieved_pages": [
+        9,
+        11,
+        27,
+        32,
+        10
+      ],
+      "answer": "The integration flow from Oracle Sales to Oracle CPQ involves several key steps: \n\n1. **Opportunity Import**: When a new quote is created in Oracle CPQ, the application imports Opportunity details onto the transaction. This includes deal information, sales stage, and owner.\n\n2. **Account Import**: The application also imports Account details onto the transaction, which can include important buyer information such as company name, shipping and billing address, and industry.\n\n3. **Quote Export**: Once edits are completed on the quote in Oracle CPQ, the application exports Quote details to the Sales Quotes and Orders object in Oracle Sales. This includes summary information about the sales transaction like pricing rollups, approval status, and order info.\n\n4. **Quote Line Export**: Similarly, Quote Line details are exported from Oracle CPQ to the Sales Quote Line Items object in Oracle Sales, which includes product information, quantities, discounts, and prices.\n\nThis integration is facilitated through REST and SOAP web services, allowing for a direct point-to-point connection without relying on middleware.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the integration flow from Oracle Sales to Oracle CPQ as described in the retrieved context, including all key steps and details without introducing any outside assumptions."
+    }
+  ]
+}

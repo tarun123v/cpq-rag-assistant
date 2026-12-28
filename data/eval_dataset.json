@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eval_01",
+    "question": "What is the purpose of ORA_MOO_REVN_RECONCILE_FROM_SO?",
+    "expected_page": 19,
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_02",
+    "question": "How is ORCL_OSC_TransactionID_t used when integrating Oracle Sales with Oracle CPQ?",
+    "expected_page": 38,
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_03",
+    "question": "What happens during quote synchronization between Oracle Sales and Oracle CPQ?",
+    "expected_page": 10,
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_04",
+    "question": "How do I configure SAP S/4HANA tax webhooks in Oracle CPQ?",
+    "expected_page": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_05",
+    "question": "What are the API rate limits for Salesforce Einstein sync in Oracle CPQ?",
+    "expected_page": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_06",
+    "question": "How do I create a quote with validation rules for its lineitems in Oracle CPQ?",
+    "expected_page": null,
+    "should_be_answerable": false
+  },
+   {
+    "id": "eval_07",
+    "question": "Can you explain integration flow from Oracle Sales to Oracle CPQ?",
+    "expected_page": 11,
+    "should_be_answerable": true
+  }
+]

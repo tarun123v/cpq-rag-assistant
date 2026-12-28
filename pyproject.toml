@@ -1,0 +1,25 @@
+[project]
+name = "cpq-rag-assistant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tarun Yadav", email = "tarun12v@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "chromadb>=1.5.9,<2.0",
+    "openai>=3.76.1",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.0",
+    "python-dotenv>=1.2.5",
+    "rank-bm25>=0.2.2",
+]
+
+[project.scripts]
+cpq-rag-assistant = "cpq_rag_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
