@@ -28,20 +28,21 @@ evaluate.py: run the included evaluation questions and write a report
 - **Ingestion:** `ingest.py` extracts text into page-aware chunks, saves images, and removes byte-identical images. It updates image links in the chunks to point to the retained file.
 - **Diagram descriptions:** `diagram_ingest.py` skips small images, asks an OpenAI vision model to identify useful diagrams, and adds their descriptions as searchable text chunks. The images themselves are not embedded or sent to the answer model.
 - **Hybrid retrieval:** `retriever.py` combines ChromaDB vector search with BM25 keyword search. Its tokenizer preserves underscores in Oracle names such as `ORA_MOO_REVN_RECONCILE_FROM_SO`. Reciprocal Rank Fusion (RRF) combines the two ranked lists. ChromaDB data is stored locally in `data/chroma_db/`.
-- **Answer generation:** `generator.py` asks the chat model for a Pydantic-structured answer with an `is_answerable` flag and citation fields. The application does not independently verify that citation IDs, pages, or quotes match the retrieved chunks.
+- **Answer generation:** `generator.py` asks the chat model for a Pydantic-structured answer with an `is_answerable` flag and citations. After generation, it checks that each cited chunk ID and page number appear in the retrieved top-K results. It removes citations that fail those checks and returns a refusal if no citations remain. It does not check whether the quoted text appears in the chunk or independently verify every answer claim.
 - **Evaluation:** `evaluate.py` runs the cases in `data/eval_dataset.json` and writes `data/eval_report.json`.
+  The dataset uses `should_be_answerable` as the expected label; generated answers use `is_answerable`.
 
 ## Evaluation snapshot
 
-The checked-in report records one run of the included 7-case dataset: 4 answerable questions and 3 unanswerable questions.
+The checked-in report records one run of the included 22-case dataset: 14 answerable questions and 8 unanswerable questions.
 
 | Metric | Recorded result | How it is measured |
 | :--- | :---: | :--- |
-| Retrieval Hit Rate @ 5 | 75.0% | Expected page appeared in the top 5 retrieved chunks for 3 of 4 answerable questions. |
-| Answer Faithfulness | 100.0% | An LLM judge marked all 4 answerable responses as supported by retrieved context. |
-| Refusal Accuracy | 100.0% | All 3 unanswerable questions returned `is_answerable=false` and no citations. |
+| Retrieval Hit Rate @ 5 | 92.9% | The expected page appeared in the top 5 retrieved chunks for 13 of 14 answerable questions. |
+| Answer Faithfulness | 78.6% | For 11 of 14 answerable questions, the generated answer was answerable and an LLM judge marked it as supported by retrieved context. |
+| Refusal Accuracy | 100.0% | All 8 unanswerable questions returned `is_answerable=false` and no citations. |
 
-These are results from a small evaluation set, not a guarantee of performance on other questions. Faithfulness is scored by an LLM judge, not by a formal proof that every answer claim is correct.
+These are results from a small evaluation set, not a guarantee of performance on other questions. Faithfulness is scored by an LLM judge, not by a formal proof that every answer claim is correct. The dataset's `should_be_answerable` value is the expected label; it does not force the generator to answer. An answerable case can still receive a refusal if the retrieved chunks do not contain enough relevant information or the citation check removes its citations.
 
 ## Requirements
 

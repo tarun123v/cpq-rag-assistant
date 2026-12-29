@@ -72,7 +72,12 @@ class RAGEvaluator:
     async def evaluate_case(self, case: dict, top_k: int = 5) -> dict:
         question = case["question"]
         expected_page = case["expected_page"]
-        should_be_answerable = case["should_be_answerable"]
+        should_be_answerable = case.get("should_be_answerable")
+        if not isinstance(should_be_answerable, bool):
+            raise ValueError(
+                f"Evaluation case {case.get('id', '<unknown>')} must include a boolean "
+                "'should_be_answerable' field."
+            )
 
         # 1. Run end-to-end RAG pipeline
         generated, retrieved_chunks = await self.generator.ask(question, top_k=top_k)
@@ -82,7 +87,6 @@ class RAGEvaluator:
             "id": case["id"],
             "question": question,
             "should_be_answerable": should_be_answerable,
-            "actual_is_answerable": generated.is_answerable,
             "retrieved_pages": retrieved_pages,
             "answer": generated.answer,
         }

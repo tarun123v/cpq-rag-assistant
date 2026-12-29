@@ -14,7 +14,7 @@
   {
     "id": "eval_03",
     "question": "What happens during quote synchronization between Oracle Sales and Oracle CPQ?",
-    "expected_page": 10,
+    "expected_page": 16,
     "should_be_answerable": true
   },
   {
@@ -35,10 +35,130 @@
     "expected_page": null,
     "should_be_answerable": false
   },
-   {
+  {
     "id": "eval_07",
     "question": "Can you explain integration flow from Oracle Sales to Oracle CPQ?",
     "expected_page": 11,
     "should_be_answerable": true
+  },
+  {
+    "id": "eval_08",
+    "category": "exact_profile_option",
+    "question": "What does the profile option ORA_MOO_REVN_RECONCILE_FROM_SO control during Sales and CPQ integration?",
+    "expected_page": 19,
+    "reference_answer": "ORA_MOO_REVN_RECONCILE_FROM_SO controls whether revenue lines on an opportunity are reconciled from sales orders.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_09",
+    "category": "exact_profile_option",
+    "question": "How do you configure the Oracle CPQ site URL in Oracle Sales?",
+    "expected_page": 19,
+    "reference_answer": "The profile option ORA_ZCA_CPQ_URL (or CPQ Integration URL profile option) stores the base URL of the Oracle CPQ instance.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_10",
+    "category": "diagram_flow",
+    "question": "Based on the integration architecture diagram, how do Oracle Sales and Oracle CPQ exchange quote and opportunity payloads?",
+    "expected_page": 8,
+    "reference_answer": "Oracle Sales and Oracle CPQ communicate via REST/SOAP web services and single sign-on (SSO) token exchange to synchronize opportunities, quotes, and revenue lines.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_11",
+    "category": "diagram_flow",
+    "question": "In the quote-to-opportunity synchronization flow diagram, what happens when a sales representative creates or updates a quote in CPQ?",
+    "expected_page": 70,
+    "reference_answer": "Creating or updating a quote in Oracle CPQ triggers a payload update back to the linked Opportunity in Oracle Sales, updating quote headers and revenue line totals.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_12",
+    "category": "diagram_flow",
+    "question": "According to the user provisioning and SSO diagram, how is user identity propagated when launching CPQ from an Opportunity?",
+    "expected_page": 32,
+    "reference_answer": "Identity propagation uses SAML 2.0 / JWT SSO assertions via Oracle Identity Cloud Service (IDCS) or IAM so the logged-in Sales user is authenticated seamlessly into CPQ.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_13",
+    "category": "attribute_mapping_table",
+    "question": "Which Oracle CPQ transaction attribute maps to the Oracle Sales Opportunity ID?",
+    "expected_page": 34,
+    "reference_answer": "The Oracle Sales Opportunity ID (OptyId) maps to the CPQ transaction attribute ORCL_OSC_OpportunityID_t (or standard CRM Opportunity ID mapping field).",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_14",
+    "category": "attribute_mapping_table",
+    "question": "How are currency codes and exchange rates synchronized between an Oracle Sales Opportunity and a CPQ Quote?",
+    "expected_page": 53,
+    "reference_answer": "The Opportunity currency code is passed during quote creation so CPQ prices the quote in the matching transaction currency and returns converted revenue amounts.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_15",
+    "category": "multi_step_setup",
+    "question": "What prerequisites must be configured in Oracle Sales before enabling the Create Quote action on the Opportunity UI?",
+    "expected_page": 64,
+    "reference_answer": "Administrators must configure the CPQ integration URL profile option, register the CPQ web service endpoint, configure SSO user mapping, and enable the Quotes subtab in Application Composer.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_16",
+    "category": "multi_step_setup",
+    "question": "How do you enable the Quotes and Orders subtab on the Opportunity details page using Application Composer?",
+    "expected_page": 69,
+    "reference_answer": "Enter a sandbox with Application Composer enabled, navigate to Opportunity Pages, edit the Details Page Layout, and unhide the Quotes and Orders subtab.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_17",
+    "category": "edge_case_rule",
+    "question": "What happens to existing opportunity revenue lines when a CPQ quote is marked as primary?",
+    "expected_page": 64,
+    "reference_answer": "Marking a CPQ quote as primary synchronizes its quote line items to the Opportunity's revenue lines, replacing or reconciling prior manual revenue lines based on profile settings.",
+    "should_be_answerable": true
+  },
+  {
+    "id": "eval_18",
+    "category": "unanswerable_adjacent_product",
+    "question": "What are the REST API endpoints for configuring Oracle NetSuite SuiteBilling subscription tiers?",
+    "expected_page": null,
+    "reference_answer": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_19",
+    "category": "unanswerable_adjacent_product",
+    "question": "How do I configure Oracle Transportation Management (OTM) freight rate lanes for CPQ quotes?",
+    "expected_page": null,
+    "reference_answer": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_20",
+    "category": "unanswerable_unsupported_feature",
+    "question": "What is the default Kafka broker port used by Oracle CPQ to stream real-time quote events to Snowflake?",
+    "expected_page": null,
+    "reference_answer": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_21",
+    "category": "unanswerable_pricing_licensing",
+    "question": "What is the per-user monthly list price of an Oracle CPQ Enterprise license in USD?",
+    "expected_page": null,
+    "reference_answer": null,
+    "should_be_answerable": false
+  },
+  {
+    "id": "eval_22",
+    "category": "unanswerable_internal_code",
+    "question": "What is the internal Java class name inside Oracle CPQ that compiles BML scripts into bytecode?",
+    "expected_page": null,
+    "reference_answer": null,
+    "should_be_answerable": false
   }
 ]

@@ -1,15 +1,14 @@
 {
-  "total_cases": 7,
+  "total_cases": 22,
   "top_k": 5,
-  "retrieval_hit_rate": 75.0,
-  "answer_faithfulness": 100.0,
+  "retrieval_hit_rate": 92.9,
+  "answer_faithfulness": 78.6,
   "refusal_accuracy": 100.0,
   "details": [
     {
       "id": "eval_01",
       "question": "What is the purpose of ORA_MOO_REVN_RECONCILE_FROM_SO?",
       "should_be_answerable": true,
-      "actual_is_answerable": true,
       "retrieved_pages": [
         58,
         19,
@@ -17,16 +16,15 @@
         65,
         20
       ],
-      "answer": "The purpose of ORA_MOO_REVN_RECONCILE_FROM_SO is to enable the reconciliation of revenue lines from quote lines when a quote is marked as active in Oracle Sales. This allows for the synchronization of quote lines with revenue lines on the parent opportunity.",
+      "answer": "The purpose of the profile option ORA_MOO_REVN_RECONCILE_FROM_SO is to enable revenue reconciliation from sales orders. When this option is enabled, it allows users to activate quotes from Oracle Sales, which triggers a revenue reconciliation event that synchronizes quote lines with revenue lines on the parent opportunity.",
       "retrieval_hit": true,
       "is_faithful": true,
-      "judge_reasoning": "The generated answer accurately reflects the purpose of the ORA_MOO_REVN_RECONCILE_FROM_SO profile option as described in the retrieved context, specifically regarding its role in enabling revenue line reconciliation when a quote is marked as active."
+      "judge_reasoning": "The generated answer accurately reflects the purpose of the ORA_MOO_REVN_RECONCILE_FROM_SO profile option as described in the retrieved context, specifically its role in enabling revenue reconciliation from sales orders and the synchronization of quote lines with revenue lines."
     },
     {
       "id": "eval_02",
       "question": "How is ORCL_OSC_TransactionID_t used when integrating Oracle Sales with Oracle CPQ?",
       "should_be_answerable": true,
-      "actual_is_answerable": true,
       "retrieved_pages": [
         38,
         17,
@@ -34,16 +32,15 @@
         31,
         32
       ],
-      "answer": "The ORCL_OSC_TransactionID_t is used as the CPQ Attribute Variable Name for the Sales Attribute Display Name \"OSC Transaction ID\" and corresponds to the Sales Attribute Variable Name \"OrderHeaderId\". It is utilized to identify the transaction in the integration between Oracle Sales and Oracle CPQ.",
+      "answer": "The `ORCL_OSC_TransactionID_t` is used as the variable name for the Sales Attribute Display Name 'ID' in the integration between Oracle Sales and Oracle CPQ. It corresponds to the 'OSC Transaction ID' in Oracle CPQ, which is essential for identifying transactions within the system. This mapping ensures that the transaction ID from Oracle Sales is correctly linked to its counterpart in Oracle CPQ, facilitating data synchronization and integrity during the integration process.",
       "retrieval_hit": true,
       "is_faithful": true,
-      "judge_reasoning": "The generated answer accurately reflects the information from the retrieved context regarding the use of ORCL_OSC_TransactionID_t as the CPQ Attribute Variable Name for OSC Transaction ID and its correspondence to OrderHeaderId."
+      "judge_reasoning": "The Generated Answer accurately reflects the information from the Retrieved Context regarding the use of `ORCL_OSC_TransactionID_t` as the variable name for the Sales Attribute Display Name 'ID' and its correspondence to 'OSC Transaction ID' in Oracle CPQ."
     },
     {
       "id": "eval_03",
       "question": "What happens during quote synchronization between Oracle Sales and Oracle CPQ?",
       "should_be_answerable": true,
-      "actual_is_answerable": true,
       "retrieved_pages": [
         16,
         11,
@@ -51,16 +48,15 @@
         70,
         44
       ],
-      "answer": "During quote synchronization between Oracle Sales and Oracle CPQ, the application imports Opportunity and Account details onto the transaction in Oracle CPQ when a new quote is created. It exports Quote details from Oracle CPQ to the Sales Quotes and Orders object when a user completes edits, and it exports Quote Line details to the Sales Quote Line Items object. Additionally, marking a quote as active enables the automatic synchronization of the quote lines with the opportunity revenue lines, ensuring accurate forecasts and updates.",
-      "retrieval_hit": false,
+      "answer": "During quote synchronization between Oracle Sales and Oracle CPQ, several key processes occur: \n\n1. **Opportunity and Account Details Import**: When a new quote is created in Oracle CPQ, the application imports Opportunity details (such as deal information, sales stage, and owner) and Account details (like company name, shipping and billing address) onto the transaction in Oracle CPQ.\n\n2. **Quote and Quote Line Export**: Once edits are completed in Oracle CPQ, the application exports Quote details to the Sales Quotes and Orders object, which includes summary information about the sales transaction. Similarly, Quote Line details are exported to the Sales Quote Line Items object, containing product information, quantities, discounts, and prices.\n\n3. **Active Quote Synchronization**: When a quote is marked as active, it triggers the synchronization of quote line items with the opportunity revenue lines, ensuring accurate revenue forecasting. This allows sales users to manage and view revenue lines at different levels of detail.\n\nThese synchronization tasks ensure that both Oracle Sales and Oracle CPQ maintain consistent and accurate data regarding quotes and opportunities.",
+      "retrieval_hit": true,
       "is_faithful": true,
-      "judge_reasoning": "The generated answer accurately reflects the processes of quote synchronization as described in the retrieved context, including the import of Opportunity and Account details, the export of Quote and Quote Line details, and the impact of marking a quote as active."
+      "judge_reasoning": "The generated answer accurately reflects the processes of quote synchronization as described in the retrieved context, including the import of opportunity and account details, the export of quote and quote line details, and the synchronization triggered by marking a quote as active."
     },
     {
       "id": "eval_04",
       "question": "How do I configure SAP S/4HANA tax webhooks in Oracle CPQ?",
       "should_be_answerable": false,
-      "actual_is_answerable": false,
       "retrieved_pages": [
         31,
         17,
@@ -75,7 +71,6 @@
       "id": "eval_05",
       "question": "What are the API rate limits for Salesforce Einstein sync in Oracle CPQ?",
       "should_be_answerable": false,
-      "actual_is_answerable": false,
       "retrieved_pages": [
         16,
         15,
@@ -90,7 +85,6 @@
       "id": "eval_06",
       "question": "How do I create a quote with validation rules for its lineitems in Oracle CPQ?",
       "should_be_answerable": false,
-      "actual_is_answerable": false,
       "retrieved_pages": [
         71,
         73,
@@ -105,7 +99,6 @@
       "id": "eval_07",
       "question": "Can you explain integration flow from Oracle Sales to Oracle CPQ?",
       "should_be_answerable": true,
-      "actual_is_answerable": true,
       "retrieved_pages": [
         9,
         11,
@@ -113,10 +106,240 @@
         32,
         10
       ],
-      "answer": "The integration flow from Oracle Sales to Oracle CPQ involves several key steps: \n\n1. **Opportunity Import**: When a new quote is created in Oracle CPQ, the application imports Opportunity details onto the transaction. This includes deal information, sales stage, and owner.\n\n2. **Account Import**: The application also imports Account details onto the transaction, which can include important buyer information such as company name, shipping and billing address, and industry.\n\n3. **Quote Export**: Once edits are completed on the quote in Oracle CPQ, the application exports Quote details to the Sales Quotes and Orders object in Oracle Sales. This includes summary information about the sales transaction like pricing rollups, approval status, and order info.\n\n4. **Quote Line Export**: Similarly, Quote Line details are exported from Oracle CPQ to the Sales Quote Line Items object in Oracle Sales, which includes product information, quantities, discounts, and prices.\n\nThis integration is facilitated through REST and SOAP web services, allowing for a direct point-to-point connection without relying on middleware.",
+      "answer": "The integration flow from Oracle Sales to Oracle CPQ involves several key steps and processes. When a new quote is created in Oracle CPQ, the application imports Opportunity details, which include deal information, sales stage, and owner. It also imports Account details, such as the buyer's company name, shipping and billing address, and industry. Once the quote is completed and edited, the application exports Quote details to the Sales Quotes and Orders object, which includes summary information like pricing rollups and approval status. Additionally, Quote Line details are exported to the Sales Quote Line Items object, containing product information, quantities, discounts, and prices. This integration ensures that sales forecasts are reliable and that sales orders are valid, ultimately improving the efficiency of sales teams. For more details, see the sections on \"Supported Business Flows\" and \"How the Applications Synchronize Data\" on pages 9 and 11.",
       "retrieval_hit": true,
       "is_faithful": true,
-      "judge_reasoning": "The generated answer accurately reflects the integration flow from Oracle Sales to Oracle CPQ as described in the retrieved context, including all key steps and details without introducing any outside assumptions."
+      "judge_reasoning": "The Generated Answer accurately reflects the integration flow from Oracle Sales to Oracle CPQ as described in the Retrieved Context, including all key steps and details without introducing any outside assumptions."
+    },
+    {
+      "id": "eval_08",
+      "question": "What does the profile option ORA_MOO_REVN_RECONCILE_FROM_SO control during Sales and CPQ integration?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        58,
+        20,
+        19,
+        59,
+        29
+      ],
+      "answer": "The profile option ORA_MOO_REVN_RECONCILE_FROM_SO controls the ability to trigger revenue reconciliation events when a quote is marked as active in Oracle Sales. Enabling this profile option allows the synchronization of quote lines with revenue lines on the associated opportunity.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the information from the retrieved context regarding the function of the ORA_MOO_REVN_RECONCILE_FROM_SO profile option in triggering revenue reconciliation events."
+    },
+    {
+      "id": "eval_09",
+      "question": "How do you configure the Oracle CPQ site URL in Oracle Sales?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        27,
+        22,
+        26,
+        23,
+        48
+      ],
+      "answer": "To configure the Oracle CPQ site URL in Oracle Sales, follow these steps: \n\n1. Go to the Manage Oracle CX Sales to Oracle CPQ Cloud Integration page.\n2. Create a Sales Order Instance by clicking the plus icon under the Sales Order Instance section.\n3. In the new row that appears, enter the following details:\n   - **End Point URL**: Enter the CPQ Site URL for the paired Oracle CPQ site. Use only the base URL, not the full path retrieved from the View Parameters page.\n4. Save your changes.",
+      "retrieval_hit": false,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the steps and details provided in the retrieved context for configuring the Oracle CPQ site URL in Oracle Sales."
+    },
+    {
+      "id": "eval_10",
+      "question": "Based on the integration architecture diagram, how do Oracle Sales and Oracle CPQ exchange quote and opportunity payloads?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        11,
+        9,
+        16,
+        46,
+        8
+      ],
+      "answer": "Oracle Sales and Oracle CPQ exchange quote and opportunity payloads using REST and SOAP web services in a point-to-point integration that does not rely on middleware. The integration involves several data synchronization tasks, including importing Opportunity and Account details into Oracle CPQ when a new quote is created, and exporting Quote and Quote Line details from Oracle CPQ to the Sales Quotes and Orders object and Sales Quote Line Items object, respectively, when edits are completed.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the details from the retrieved context regarding the integration architecture and data synchronization tasks between Oracle Sales and Oracle CPQ."
+    },
+    {
+      "id": "eval_11",
+      "question": "In the quote-to-opportunity synchronization flow diagram, what happens when a sales representative creates or updates a quote in CPQ?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        70,
+        71,
+        74,
+        70,
+        11
+      ],
+      "answer": "When a sales representative creates or updates a quote in Oracle CPQ, the associated opportunity, if active, must be updated in the sales application with the same changes. This includes additions, deletions, and updates to product (revenue) lines on the opportunity. The synchronization ensures that the opportunity reflects the current state of the quote being worked on in CPQ.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the information from the retrieved context regarding the synchronization of opportunities and quotes in Oracle CPQ."
+    },
+    {
+      "id": "eval_12",
+      "question": "According to the user provisioning and SSO diagram, how is user identity propagated when launching CPQ from an Opportunity?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        32,
+        16,
+        31,
+        17,
+        71
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "retrieval_hit": true,
+      "is_faithful": false,
+      "judge_reasoning": "The generated answer states that the information is not found in the provided documentation, which contradicts the context that describes how user identity is propagated when launching CPQ from an Opportunity."
+    },
+    {
+      "id": "eval_13",
+      "question": "Which Oracle CPQ transaction attribute maps to the Oracle Sales Opportunity ID?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        34,
+        43,
+        35,
+        46,
+        41
+      ],
+      "answer": "The Oracle CPQ transaction attribute that maps to the Oracle Sales Opportunity ID is **opportunityID_t (text)**.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The Generated Answer accurately reflects the mapping of the Oracle CPQ transaction attribute to the Oracle Sales Opportunity ID as stated in the Retrieved Context."
+    },
+    {
+      "id": "eval_14",
+      "question": "How are currency codes and exchange rates synchronized between an Oracle Sales Opportunity and a CPQ Quote?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        11,
+        16,
+        53,
+        71,
+        70
+      ],
+      "answer": "Currency codes and exchange rates are synchronized between an Oracle Sales Opportunity and a CPQ Quote by defining base prices for parts in multiple currencies. After enabling multiple currencies on the Oracle CPQ site, these currencies are available for control on the Host Company page. The appropriate base price of the part is applied based on the transactional currency on the quote, which is then mapped to the opportunity currency.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "The generated answer accurately reflects the information from the retrieved context regarding how currency codes and exchange rates are synchronized between Oracle Sales Opportunities and CPQ Quotes."
+    },
+    {
+      "id": "eval_15",
+      "question": "What prerequisites must be configured in Oracle Sales before enabling the Create Quote action on the Opportunity UI?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        64,
+        4,
+        21,
+        70,
+        10
+      ],
+      "answer": "Before enabling the Create Quote action on the Opportunity UI in Oracle Sales, the following prerequisites must be configured: \n\n1. The opportunities must have one or more revenue lines.\n2. The products or revenue lines must be mapped accurately between sales and Oracle CPQ.\n3. The opportunity must not already have a quote associated with it.\n4. The routine rules must be defined accurately by selecting the appropriate attributes and attribute values.\n5. The approval of quotes in Oracle CPQ must not be set to manual approval.\n6. The setups described earlier in the guide in Oracle Sales Configuration Steps and Oracle CPQ Configuration Steps must be performed.",
+      "retrieval_hit": true,
+      "is_faithful": true,
+      "judge_reasoning": "All claims in the Generated Answer are explicitly supported by the Retrieved Context without any outside assumptions or inventions."
+    },
+    {
+      "id": "eval_16",
+      "question": "How do you enable the Quotes and Orders subtab on the Opportunity details page using Application Composer?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        4,
+        69,
+        57,
+        70,
+        71
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "retrieval_hit": true,
+      "is_faithful": false,
+      "judge_reasoning": "The generated answer states that the information is not found in the provided documentation, which contradicts the context that contains detailed instructions on how to enable and use the Quotes and Orders subtab on the Opportunity details page."
+    },
+    {
+      "id": "eval_17",
+      "question": "What happens to existing opportunity revenue lines when a CPQ quote is marked as primary?",
+      "should_be_answerable": true,
+      "retrieved_pages": [
+        64,
+        65,
+        70,
+        71,
+        73
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "retrieval_hit": true,
+      "is_faithful": false,
+      "judge_reasoning": "The generated answer states that the information is not found in the provided documentation, but the retrieved context does contain relevant information about how existing opportunity revenue lines are affected when a CPQ quote is marked as primary."
+    },
+    {
+      "id": "eval_18",
+      "question": "What are the REST API endpoints for configuring Oracle NetSuite SuiteBilling subscription tiers?",
+      "should_be_answerable": false,
+      "retrieved_pages": [
+        8,
+        27,
+        22,
+        19,
+        44
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_19",
+      "question": "How do I configure Oracle Transportation Management (OTM) freight rate lanes for CPQ quotes?",
+      "should_be_answerable": false,
+      "retrieved_pages": [
+        44,
+        3,
+        8,
+        4,
+        4
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_20",
+      "question": "What is the default Kafka broker port used by Oracle CPQ to stream real-time quote events to Snowflake?",
+      "should_be_answerable": false,
+      "retrieved_pages": [
+        50,
+        28,
+        3,
+        65,
+        4
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_21",
+      "question": "What is the per-user monthly list price of an Oracle CPQ Enterprise license in USD?",
+      "should_be_answerable": false,
+      "retrieved_pages": [
+        3,
+        11,
+        4,
+        52,
+        2
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
+    },
+    {
+      "id": "eval_22",
+      "question": "What is the internal Java class name inside Oracle CPQ that compiles BML scripts into bytecode?",
+      "should_be_answerable": false,
+      "retrieved_pages": [
+        56,
+        31,
+        1,
+        48,
+        2
+      ],
+      "answer": "Not found in the provided Oracle CPQ documentation.",
+      "refusal_passed": true
     }
   ]
 }
